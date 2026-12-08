@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory | DoseLedger</title>
+  <meta name="description" content="Pharmacy stock list with batch numbers, expiry dates, reorder levels and controlled-substance flags.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true" tabindex="-1">
+
+  <div class="app">
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="brand-mini">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2a900"/><path d="M9 16h14M16 9v14" stroke="#073b3f" stroke-width="3.2" stroke-linecap="round"/></svg>
+        DoseLedger
+      </div>
+      <p class="nav-group-title">Overview</p>
+      <ul class="nav-list">
+        <li><a href="dashboard.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</a></li>
+      </ul>
+      <p class="nav-group-title">Stock &amp; Sales</p>
+      <ul class="nav-list">
+        <li><a href="inventory.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Inventory</a></li>
+        <li><a href="medicine-form.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add medicine</a></li>
+        <li><a href="sales.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg>Point of sale</a></li>
+      </ul>
+      <p class="nav-group-title">Clinical &amp; Supply</p>
+      <ul class="nav-list">
+        <li><a href="prescriptions.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Prescriptions</a></li>
+        <li><a href="suppliers.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>Suppliers &amp; orders</a></li>
+        <li><a href="reports.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>Reports</a></li>
+      </ul>
+      <p class="sidebar-footer">Signed in as Demo Manager. Demo data only.</p>
+    </nav>
+    <label for="menu-toggle" class="scrim" aria-hidden="true"></label>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <label for="menu-toggle" class="menu-btn" tabindex="0" role="button" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </label>
+        <a class="brand" href="dashboard.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b5d63"/><path d="M9 16h14M16 9v14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
+          DoseLedger
+        </a>
+        <span class="spacer"></span>
+        <div class="user-chip">
+          <span class="avatar" aria-hidden="true">DM</span>
+          <span class="user-name">Demo Manager</span>
+          <span class="sr-only">Signed in user: Demo Manager</span>
+        </div>
+      </header>
+
+      <main id="main" class="main">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol><li><a href="dashboard.html">Home</a></li><li aria-current="page">Inventory</li></ol>
+        </nav>
+
+        <div class="page-head">
+          <div>
+            <h1>Inventory</h1>
+            <p>Stock by batch, with expiry tracking and reorder levels. Expired batches cannot be sold.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="medicine-form.html">Add medicine</a>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <input type="radio" name="inv-tab" id="tab-all" checked>
+          <input type="radio" name="inv-tab" id="tab-rx">
+          <input type="radio" name="inv-tab" id="tab-otc">
+          <input type="radio" name="inv-tab" id="tab-ctrl">
+          <input type="radio" name="inv-tab" id="tab-exp">
+          <div class="tab-list" role="presentation">
+            <label for="tab-all">All items</label>
+            <label for="tab-rx">Prescription (Rx)</label>
+            <label for="tab-otc">Over the counter</label>
+            <label for="tab-ctrl">Controlled</label>
+            <label for="tab-exp">Expiring / expired</label>
+          </div>
+
+          <div class="tab-panels">
+            <div class="card tab-panel panel-all">
+              <div class="table-wrap">
+                <table>
+                  <caption>All medicines (demo data)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Medicine</th><th scope="col">Generic name</th><th scope="col">Category</th><th scope="col">Batch</th><th scope="col">Expiry</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Reorder</th><th scope="col" class="num">Price</th><th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><span class="row-title">Amoxicillin Capsules 500 mg</span><br><span class="badge badge-rx">Rx</span></td><td>Amoxicillin</td><td>Antibiotics</td><td>AM-5521</td><td>2026-11-30</td><td class="num">18</td><td class="num">40</td><td class="num"><span class="money"></span>0.85</td><td><span class="badge badge-warning">Low stock</span></td></tr>
+                    <tr><td><span class="row-title">Paracetamol Syrup 120 ml</span><br><span class="badge badge-neutral">OTC</span></td><td>Paracetamol</td><td>Analgesics</td><td>PS-3340</td><td>2026-04-10</td><td class="num">9</td><td class="num">30</td><td class="num"><span class="money"></span>3.20</td><td><span class="badge badge-warning">Low stock</span></td></tr>
+                    <tr><td><span class="row-title">Ibuprofen Gel 50 g</span><br><span class="badge badge-neutral">OTC</span></td><td>Ibuprofen</td><td>Topicals</td><td>IB-4410</td><td>2025-03-02</td><td class="num">26</td><td class="num">15</td><td class="num"><span class="money"></span>5.60</td><td><span class="badge badge-warning">Expiring soon</span></td></tr>
+                    <tr><td><span class="row-title">Morphine Sulfate Oral 10 mg</span><br><span class="badge badge-rx">Rx</span> <span class="badge badge-controlled">Controlled</span></td><td>Morphine</td><td>Analgesics</td><td>MS-0812</td><td>2027-02-14</td><td class="num">40</td><td class="num">10</td><td class="num"><span class="money"></span>2.10</td><td><span class="badge badge-success">In stock</span></td></tr>
+                    <tr class="is-expired"><td><span class="row-title">Cetirizine Tablets 10 mg</span><br><span class="badge badge-neutral">OTC</span></td><td>Cetirizine</td><td>Antihistamines</td><td>CT-2291</td><td>2025-01-15</td><td class="num">14</td><td class="num">20</td><td class="num"><span class="money"></span>0.40</td><td><span class="badge badge-critical">Expired</span></td></tr>
+                    <tr><td><span class="row-title">Insulin Glargine Pen 3 ml</span><br><span class="badge badge-rx">Rx</span></td><td>Insulin glargine</td><td>Diabetes</td><td>IG-1190</td><td>2026-08-19</td><td class="num">4</td><td class="num">10</td><td class="num"><span class="money"></span>28.00</td><td><span class="badge badge-critical">Low stock</span></td></tr>
+                    <tr><td><span class="row-title">Oral Rehydration Salts</span><br><span class="badge badge-neutral">OTC</span></td><td>Glucose / electrolytes</td><td>Rehydration</td><td>OR-6604</td><td>2027-05-01</td><td class="num">12</td><td class="num">25</td><td class="num"><span class="money"></span>0.95</td><td><span class="badge badge-warning">Low stock</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card tab-panel panel-rx">
+              <div class="table-wrap">
+                <table>
+                  <caption>Prescription-only medicines</caption>
+                  <thead><tr><th scope="col">Medicine</th><th scope="col">Batch</th><th scope="col">Expiry</th><th scope="col" class="num">Qty</th><th scope="col">Status</th></tr></thead>
+                  <tbody>
+                    <tr><td class="row-title">Amoxicillin Capsules 500 mg</td><td>AM-5521</td><td>2026-11-30</td><td class="num">18</td><td><span class="badge badge-warning">Low stock</span></td></tr>
+                    <tr><td class="row-title">Insulin Glargine Pen 3 ml</td><td>IG-1190</td><td>2026-08-19</td><td class="num">4</td><td><span class="badge badge-critical">Low stock</span></td></tr>
+                    <tr><td class="row-title">Morphine Sulfate Oral 10 mg</td><td>MS-0812</td><td>2027-02-14</td><td class="num">40</td><td><span class="badge badge-success">In stock</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card tab-panel panel-otc">
+              <div class="table-wrap">
+                <table>
+                  <caption>Over-the-counter medicines</caption>
+                  <thead><tr><th scope="col">Medicine</th><th scope="col">Batch</th><th scope="col">Expiry</th><th scope="col" class="num">Qty</th><th scope="col">Status</th></tr></thead>
+                  <tbody>
+                    <tr><td class="row-title">Paracetamol Syrup 120 ml</td><td>PS-3340</td><td>2026-04-10</td><td class="num">9</td><td><span class="badge badge-warning">Low stock</span></td></tr>
+                    <tr><td class="row-title">Ibuprofen Gel 50 g</td><td>IB-4410</td><td>2025-03-02</td><td class="num">26</td><td><span class="badge badge-warning">Expiring soon</span></td></tr>
+                    <tr><td class="row-title">Oral Rehydration Salts</td><td>OR-6604</td><td>2027-05-01</td><td class="num">12</td><td><span class="badge badge-warning">Low stock</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card tab-panel panel-ctrl">
+              <div class="table-wrap">
+                <table>
+                  <caption>Controlled substances (register required)</caption>
+                  <thead><tr><th scope="col">Medicine</th><th scope="col">Batch</th><th scope="col">Expiry</th><th scope="col" class="num">Qty</th><th scope="col">Register note</th></tr></thead>
+                  <tbody>
+                    <tr><td class="row-title">Morphine Sulfate Oral 10 mg <span class="badge badge-controlled">Controlled</span></td><td>MS-0812</td><td>2027-02-14</td><td class="num">40</td><td>Locked cabinet, count checked weekly</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card tab-panel panel-exp">
+              <div class="table-wrap">
+                <table>
+                  <caption>Expiring within 90 days or expired</caption>
+                  <thead><tr><th scope="col">Medicine</th><th scope="col">Batch</th><th scope="col">Expiry</th><th scope="col">Status</th></tr></thead>
+                  <tbody>
+                    <tr class="is-expired"><td class="row-title">Cetirizine Tablets 10 mg</td><td>CT-2291</td><td>2025-01-15</td><td><span class="badge badge-critical">Expired</span></td></tr>
+                    <tr><td class="row-title">Ibuprofen Gel 50 g</td><td>IB-4410</td><td>2025-03-02</td><td><span class="badge badge-warning">Expiring soon</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="card" aria-labelledby="batch-title" style="margin-top:var(--sp-5)">
+          <h2 id="batch-title">Batch details</h2>
+          <details class="expand">
+            <summary>Amoxicillin Capsules 500 mg, batch AM-5521</summary>
+            <div class="expand-body">
+              <p class="muted">Manufacturer: Northbridge Labs (demo). Received 2025-06-02, 60 units. Supplier PO-2041.</p>
+              <p class="muted">Storage: below 25 °C, dry place. Reorder level 40, currently 18.</p>
+            </div>
+          </details>
+          <details class="expand">
+            <summary>Cetirizine Tablets 10 mg, batch CT-2291</summary>
+            <div class="expand-body">
+              <p class="muted">Expired on 2025-01-15. Quarantined; cannot be sold. Return or dispose per policy.</p>
+            </div>
+          </details>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>DoseLedger demo build. All medicines, batches and figures are fictional sample data. Currency symbol is set in css/styles.css (--currency).</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

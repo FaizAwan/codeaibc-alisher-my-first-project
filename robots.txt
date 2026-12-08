@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /index.html
+Disallow: /dashboard.html
+Disallow: /inventory.html
+Disallow: /medicine-form.html
+Disallow: /sales.html
+Disallow: /prescriptions.html
+Disallow: /suppliers.html
+Disallow: /reports.html
+Disallow: /404.html
+
+Sitemap: https://example.com/doseledger/sitemap.xml

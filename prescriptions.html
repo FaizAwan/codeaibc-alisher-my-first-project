@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prescriptions | DoseLedger</title>
+  <meta name="description" content="Prescription queue for pharmacy staff: track received, verified, dispensed and collected stages with refill counts.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true" tabindex="-1">
+
+  <div class="app">
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="brand-mini">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2a900"/><path d="M9 16h14M16 9v14" stroke="#073b3f" stroke-width="3.2" stroke-linecap="round"/></svg>
+        DoseLedger
+      </div>
+      <p class="nav-group-title">Overview</p>
+      <ul class="nav-list">
+        <li><a href="dashboard.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</a></li>
+      </ul>
+      <p class="nav-group-title">Stock &amp; Sales</p>
+      <ul class="nav-list">
+        <li><a href="inventory.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Inventory</a></li>
+        <li><a href="medicine-form.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add medicine</a></li>
+        <li><a href="sales.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg>Point of sale</a></li>
+      </ul>
+      <p class="nav-group-title">Clinical &amp; Supply</p>
+      <ul class="nav-list">
+        <li><a href="prescriptions.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Prescriptions</a></li>
+        <li><a href="suppliers.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>Suppliers &amp; orders</a></li>
+        <li><a href="reports.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>Reports</a></li>
+      </ul>
+      <p class="sidebar-footer">Signed in as Demo Manager. Demo data only.</p>
+    </nav>
+    <label for="menu-toggle" class="scrim" aria-hidden="true"></label>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <label for="menu-toggle" class="menu-btn" tabindex="0" role="button" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </label>
+        <a class="brand" href="dashboard.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b5d63"/><path d="M9 16h14M16 9v14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
+          DoseLedger
+        </a>
+        <span class="spacer"></span>
+        <div class="user-chip">
+          <span class="avatar" aria-hidden="true">DM</span>
+          <span class="user-name">Demo Manager</span>
+          <span class="sr-only">Signed in user: Demo Manager</span>
+        </div>
+      </header>
+
+      <main id="main" class="main">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol><li><a href="dashboard.html">Home</a></li><li aria-current="page">Prescriptions</li></ol>
+        </nav>
+
+        <div class="page-head">
+          <div>
+            <h1>Prescription management</h1>
+            <p>Follow each prescription from receipt to collection. Verify before dispensing.</p>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <input type="radio" name="rx-tab" id="rx-all" checked>
+          <input type="radio" name="rx-tab" id="rx-received">
+          <input type="radio" name="rx-tab" id="rx-verified">
+          <input type="radio" name="rx-tab" id="rx-dispensed">
+          <div class="tab-list" role="presentation">
+            <label for="rx-all">All active</label>
+            <label for="rx-received">Received</label>
+            <label for="rx-verified">Verified</label>
+            <label for="rx-dispensed">Dispensed</label>
+          </div>
+
+          <div class="tab-panels">
+            <div class="card tab-panel" style="display:block">
+              <div class="table-wrap">
+                <table>
+                  <caption>Prescription queue (fictional patients and prescribers)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Reference</th><th scope="col">Patient</th><th scope="col">Prescriber</th><th scope="col">Medicine</th><th scope="col" class="num">Qty</th><th scope="col">Refills</th><th scope="col">Stage</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>RX-20481</td><td class="row-title">Ana Verde</td><td>Dr. L. Okafor</td><td>Amoxicillin 500 mg</td><td class="num">21</td><td>0 of 0</td>
+                      <td><span class="badge badge-info">Verified</span></td>
+                    </tr>
+                    <tr>
+                      <td>RX-20482</td><td class="row-title">Ben Halloran</td><td>Dr. S. Mehta</td><td>Insulin Glargine 3 ml</td><td class="num">1</td><td>2 of 5</td>
+                      <td><span class="badge badge-warning">Received</span></td>
+                    </tr>
+                    <tr>
+                      <td>RX-20477</td><td class="row-title">Chiara Ruiz</td><td>Dr. J. Lindqvist</td><td>Morphine Sulfate 10 mg</td><td class="num">10</td><td>0 of 0</td>
+                      <td><span class="badge badge-controlled">Dispensed</span></td>
+                    </tr>
+                    <tr>
+                      <td>RX-20470</td><td class="row-title">Dev Kapoor</td><td>Dr. A. Brandt</td><td>Salbutamol Inhaler</td><td class="num">1</td><td>3 of 3</td>
+                      <td><span class="badge badge-success">Collected</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="card" style="margin-top:var(--sp-5)" aria-labelledby="progress-title">
+          <div class="card-header">
+            <h2 id="progress-title">Stage progress: RX-20481 (Ana Verde)</h2>
+            <span class="badge badge-info">Verified</span>
+          </div>
+          <ol class="steps" aria-label="Prescription stages for RX-20481">
+            <li class="is-done">Received</li>
+            <li class="is-current" aria-current="step">Verified</li>
+            <li>Dispensed</li>
+            <li>Collected</li>
+          </ol>
+          <p class="muted" style="margin-top:var(--sp-5)">Next step: dispense against the verified prescription and complete the sale on the point of sale screen.</p>
+        </section>
+
+        <section class="card" style="margin-top:var(--sp-5)" aria-labelledby="refill-title">
+          <h2 id="refill-title">Refill rules</h2>
+          <details class="expand">
+            <summary>How refill counts are tracked</summary>
+            <div class="expand-body">
+              <p class="muted">Each refill is logged against the original prescription. Once all refills are used, a new prescription must be received from the prescriber before dispensing.</p>
+            </div>
+          </details>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>DoseLedger demo build. All patients, prescribers, references and figures are fictional sample data. Currency symbol is set in css/styles.css (--currency).</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

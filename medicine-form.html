@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add medicine | DoseLedger</title>
+  <meta name="description" content="Add or edit a medicine record with batch, expiry, stock levels, pricing and prescription requirement.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true" tabindex="-1">
+
+  <div class="app">
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="brand-mini">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2a900"/><path d="M9 16h14M16 9v14" stroke="#073b3f" stroke-width="3.2" stroke-linecap="round"/></svg>
+        DoseLedger
+      </div>
+      <p class="nav-group-title">Overview</p>
+      <ul class="nav-list">
+        <li><a href="dashboard.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</a></li>
+      </ul>
+      <p class="nav-group-title">Stock &amp; Sales</p>
+      <ul class="nav-list">
+        <li><a href="inventory.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Inventory</a></li>
+        <li><a href="medicine-form.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add medicine</a></li>
+        <li><a href="sales.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg>Point of sale</a></li>
+      </ul>
+      <p class="nav-group-title">Clinical &amp; Supply</p>
+      <ul class="nav-list">
+        <li><a href="prescriptions.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Prescriptions</a></li>
+        <li><a href="suppliers.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>Suppliers &amp; orders</a></li>
+        <li><a href="reports.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>Reports</a></li>
+      </ul>
+      <p class="sidebar-footer">Signed in as Demo Manager. Demo data only.</p>
+    </nav>
+    <label for="menu-toggle" class="scrim" aria-hidden="true"></label>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <label for="menu-toggle" class="menu-btn" tabindex="0" role="button" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </label>
+        <a class="brand" href="dashboard.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b5d63"/><path d="M9 16h14M16 9v14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
+          DoseLedger
+        </a>
+        <span class="spacer"></span>
+        <div class="user-chip">
+          <span class="avatar" aria-hidden="true">DM</span>
+          <span class="user-name">Demo Manager</span>
+          <span class="sr-only">Signed in user: Demo Manager</span>
+        </div>
+      </header>
+
+      <main id="main" class="main">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol><li><a href="dashboard.html">Home</a></li><li><a href="inventory.html">Inventory</a></li><li aria-current="page">Add medicine</li></ol>
+        </nav>
+
+        <div class="page-head">
+          <div>
+            <h1>Add medicine</h1>
+            <p>Record a new batch. Prescription items require a prescription reference at the point of sale.</p>
+          </div>
+        </div>
+
+        <div class="alert alert-info" role="note">
+          <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <div><strong>Demo form</strong>This build does not save data. Submitting shows a sample confirmation only.</div>
+        </div>
+
+        <form class="card" action="#medicine-saved" method="get" novalidate>
+          <fieldset>
+            <legend>Medicine details</legend>
+            <div class="form-grid cols-3">
+              <div class="field">
+                <label for="m-name">Medicine name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="m-name" name="name" type="text" required minlength="2" maxlength="80" placeholder="e.g. Amoxicillin Capsules" aria-describedby="m-name-help m-name-err">
+                <p id="m-name-help" class="help">Brand or trade name as on the pack.</p>
+                <p id="m-name-err" class="error-text">Enter a medicine name (at least 2 characters).</p>
+              </div>
+              <div class="field">
+                <label for="m-generic">Generic name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="m-generic" name="generic" type="text" required aria-describedby="m-generic-err">
+                <p id="m-generic-err" class="error-text">Enter the generic (INN) name.</p>
+              </div>
+              <div class="field">
+                <label for="m-strength">Strength</label>
+                <input id="m-strength" name="strength" type="text" placeholder="e.g. 500 mg" aria-describedby="m-strength-help">
+                <p id="m-strength-help" class="help">Include the unit, such as mg or ml.</p>
+              </div>
+              <div class="field">
+                <label for="m-form">Form <span class="required-mark" aria-hidden="true">*</span></label>
+                <select id="m-form" name="form" required aria-describedby="m-form-err">
+                  <option value="">Select form</option>
+                  <option>Tablet</option>
+                  <option>Capsule</option>
+                  <option>Syrup</option>
+                  <option>Injection</option>
+                  <option>Cream / gel</option>
+                  <option>Inhaler</option>
+                  <option>Other</option>
+                </select>
+                <p id="m-form-err" class="error-text">Choose a dosage form.</p>
+              </div>
+              <div class="field">
+                <label for="m-cat">Category <span class="required-mark" aria-hidden="true">*</span></label>
+                <select id="m-cat" name="category" required aria-describedby="m-cat-err">
+                  <option value="">Select category</option>
+                  <option>Antibiotics</option>
+                  <option>Analgesics</option>
+                  <option>Antihistamines</option>
+                  <option>Diabetes</option>
+                  <option>Topicals</option>
+                  <option>Vitamins</option>
+                </select>
+                <p id="m-cat-err" class="error-text">Choose a category.</p>
+              </div>
+              <div class="field">
+                <label for="m-mfr">Manufacturer</label>
+                <input id="m-mfr" name="manufacturer" type="text" placeholder="e.g. Northbridge Labs">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset style="margin-top:var(--sp-5)">
+            <legend>Batch, stock and expiry</legend>
+            <div class="form-grid cols-3">
+              <div class="field">
+                <label for="m-batch">Batch number <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="m-batch" name="batch" type="text" required pattern="[A-Za-z0-9-]{3,20}" aria-describedby="m-batch-help m-batch-err">
+                <p id="m-batch-help" class="help">3 to 20 letters, numbers or hyphens.</p>
+                <p id="m-batch-err" class="error-text">Use 3 to 20 letters, numbers or hyphens.</p>
+              </div>
+              <div class="field">
+                <label for="m-expiry">Expiry date <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="m-expiry" name="expiry" type="date" required aria-describedby="m-expiry-help m-expiry-err">
+                <p id="m-expiry-help" class="help">Batches expiring within 90 days are flagged.</p>
+                <p id="m-expiry-err" class="error-text">Enter a valid expiry date.</p>
+              </div>
+              <div class="field">
+                <label for="m-qty">Quantity on hand <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="m-qty" name="qty" type="number" required min="0" step="1" aria-describedby="m-qty-err">
+                <p id="m-qty-err" class="error-text">Enter a whole number, 0 or more.</p>
+              </div>
+              <div class="field">
+                <label for="m-reorder">Reorder level <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="m-reorder" name="reorder" type="number" required min="0" step="1" aria-describedby="m-reorder-err">
+                <p id="m-reorder-err" class="error-text">Enter a whole number, 0 or more.</p>
+              </div>
+              <div class="field">
+                <label for="m-cost">Unit cost</label>
+                <div class="input-group">
+                  <span class="prefix money" aria-hidden="true"></span>
+                  <input id="m-cost" name="cost" type="number" min="0" step="0.01" aria-label="Unit cost in currency">
+                </div>
+              </div>
+              <div class="field">
+                <label for="m-price">Selling price <span class="required-mark" aria-hidden="true">*</span></label>
+                <div class="input-group">
+                  <span class="prefix money" aria-hidden="true"></span>
+                  <input id="m-price" name="price" type="number" required min="0" step="0.01" aria-describedby="m-price-err">
+                </div>
+                <p id="m-price-err" class="error-text">Enter a price of 0 or more with up to two decimals.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset style="margin-top:var(--sp-5)">
+            <legend>Dispensing rules</legend>
+            <div class="form-grid">
+              <div class="field">
+                <span class="label" id="rx-label">Prescription requirement <span class="required-mark" aria-hidden="true">*</span></span>
+                <div role="radiogroup" aria-labelledby="rx-label" style="display:flex;gap:var(--sp-4);flex-wrap:wrap">
+                  <label class="check"><input type="radio" name="rx" value="rx" required> Prescription only (Rx)</label>
+                  <label class="check"><input type="radio" name="rx" value="otc"> Over the counter (OTC)</label>
+                </div>
+              </div>
+              <label class="check">
+                <input type="checkbox" name="controlled" value="yes">
+                <span>Controlled substance (requires register note)</span>
+              </label>
+              <div class="field">
+                <label for="m-notes">Storage and register notes</label>
+                <textarea id="m-notes" name="notes" maxlength="300" placeholder="e.g. Store below 25 °C. Keep in locked cabinet."></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <a class="btn btn-ghost" href="inventory.html">Cancel</a>
+            <button class="btn btn-primary" type="submit">Save medicine</button>
+          </div>
+        </form>
+
+        <div class="modal" id="medicine-saved" role="dialog" aria-modal="true" aria-labelledby="saved-title">
+          <div class="modal-dialog">
+            <a class="modal-close" href="#" aria-label="Close message">&times;</a>
+            <h2 id="saved-title">Medicine record ready</h2>
+            <p>The form is valid. This demo does not save data, so no record was stored. In the full system this would add the batch to inventory.</p>
+            <div class="modal-actions">
+              <a class="btn btn-secondary" href="#">Keep editing</a>
+              <a class="btn btn-primary" href="inventory.html">Back to inventory</a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <p>DoseLedger demo build. All medicines, batches and figures are fictional sample data. Currency symbol is set in css/styles.css (--currency).</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

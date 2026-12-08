@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DoseLedger | Pharmacy Inventory &amp; Medicine Expiry Management</title>
+  <meta name="description" content="DoseLedger is pharmacy inventory management software for tracking medicine expiry, low-stock alerts, prescriptions and purchase orders. Demo build with sample data.">
+  <link rel="canonical" href="https://example.com/doseledger/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b5d63">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DoseLedger">
+  <meta property="og:title" content="DoseLedger | Pharmacy Inventory &amp; Medicine Expiry Management">
+  <meta property="og:description" content="Track stock, expiry dates, prescriptions and suppliers in one clear pharmacy back-office tool.">
+  <meta property="og:url" content="https://example.com/doseledger/">
+  <meta property="og:image" content="https://example.com/doseledger/og-image.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DoseLedger | Pharmacy Inventory Management">
+  <meta name="twitter:description" content="Medicine expiry tracking, prescription management and stock control for pharmacy teams.">
+  <meta name="twitter:image" content="https://example.com/doseledger/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DoseLedger",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any (web browser)",
+    "description": "Pharmacy inventory management with medicine expiry tracking, prescription management, point of sale and supplier purchase orders.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#login-form">Skip to sign in</a>
+
+  <div class="auth-page">
+    <section class="auth-brand" aria-labelledby="brand-title">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#ffffff"/>
+          <path d="M9 16h14M16 9v14" stroke="#0b5d63" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+        DoseLedger
+      </a>
+      <h1 id="brand-title">Every dose, accounted for.</h1>
+      <p class="lead">Pharmacy inventory management that keeps stock, medicine expiry dates and prescriptions under control, so your team spends less time reconciling and more time with patients.</p>
+
+      <ul class="auth-points">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f2a900" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+          <span>Expiry alerts 90 days ahead, so nothing expired reaches the shelf.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f2a900" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+          <span>Prescription tracking from receipt through verification to collection.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f2a900" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+          <span>Controlled-substance register notes and clear audit-friendly records.</span>
+        </li>
+      </ul>
+
+      <p class="trust-row">Built for compliance-ready pharmacy operations. Designed for independent pharmacies and medical stores.</p>
+    </section>
+
+    <div class="auth-form-wrap">
+      <div class="card auth-card">
+        <h2>Sign in to your pharmacy</h2>
+        <p class="muted">Use your staff account to open the back office.</p>
+
+        <div class="notice-demo" role="note">
+          <strong>Demo only:</strong> there is no real authentication. Any valid-looking details open the dashboard.
+        </div>
+
+        <form id="login-form" class="form-stack" action="dashboard.html" method="get" novalidate>
+          <div class="field">
+            <label for="email">Work email <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" required autocomplete="username" placeholder="name@pharmacy.example" aria-describedby="email-help email-error">
+            <p id="email-help" class="help">Use the email your manager set up.</p>
+            <p id="email-error" class="error-text">Enter a valid email address, such as name@pharmacy.example.</p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="password" name="password" type="password" required minlength="8" autocomplete="current-password" aria-describedby="pw-error">
+            <p id="pw-error" class="error-text">Password must be at least 8 characters.</p>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" name="remember" value="yes">
+            <span>Remember this device</span>
+          </label>
+
+          <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+        </form>
+
+        <div class="auth-links">
+          <a href="#request-demo">Request a demo</a>
+          <a href="#forgot">Forgot password?</a>
+        </div>
+
+        <p class="auth-footer">Demo build with fictional data. No real patient or pharmacy information is stored.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

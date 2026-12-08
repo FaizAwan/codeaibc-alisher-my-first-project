@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Point of sale | DoseLedger</title>
+  <meta name="description" content="Pharmacy point of sale: enter medicine lines, record prescription references, confirm payment and print a receipt.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true" tabindex="-1">
+
+  <div class="app">
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="brand-mini">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2a900"/><path d="M9 16h14M16 9v14" stroke="#073b3f" stroke-width="3.2" stroke-linecap="round"/></svg>
+        DoseLedger
+      </div>
+      <p class="nav-group-title">Overview</p>
+      <ul class="nav-list">
+        <li><a href="dashboard.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</a></li>
+      </ul>
+      <p class="nav-group-title">Stock &amp; Sales</p>
+      <ul class="nav-list">
+        <li><a href="inventory.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Inventory</a></li>
+        <li><a href="medicine-form.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add medicine</a></li>
+        <li><a href="sales.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg>Point of sale</a></li>
+      </ul>
+      <p class="nav-group-title">Clinical &amp; Supply</p>
+      <ul class="nav-list">
+        <li><a href="prescriptions.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Prescriptions</a></li>
+        <li><a href="suppliers.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>Suppliers &amp; orders</a></li>
+        <li><a href="reports.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>Reports</a></li>
+      </ul>
+      <p class="sidebar-footer">Signed in as Demo Manager. Demo data only.</p>
+    </nav>
+    <label for="menu-toggle" class="scrim" aria-hidden="true"></label>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <label for="menu-toggle" class="menu-btn" tabindex="0" role="button" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </label>
+        <a class="brand" href="dashboard.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b5d63"/><path d="M9 16h14M16 9v14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
+          DoseLedger
+        </a>
+        <span class="spacer"></span>
+        <div class="user-chip">
+          <span class="avatar" aria-hidden="true">DM</span>
+          <span class="user-name">Demo Manager</span>
+          <span class="sr-only">Signed in user: Demo Manager</span>
+        </div>
+      </header>
+
+      <main id="main" class="main">
+        <nav class="breadcrumb no-print" aria-label="Breadcrumb">
+          <ol><li><a href="dashboard.html">Home</a></li><li aria-current="page">Point of sale</li></ol>
+        </nav>
+
+        <div class="page-head no-print">
+          <div>
+            <h1>Point of sale</h1>
+            <p>Add medicine lines, attach a prescription reference for Rx items, then confirm the sale.</p>
+          </div>
+        </div>
+
+        <div class="pos-layout">
+          <form class="card pos-form-only" action="#confirm-sale" method="get" novalidate>
+            <div class="card-header">
+              <h2>Sale lines</h2>
+              <span class="badge badge-info">Receipt RC-10486 (demo)</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <caption class="sr-only">Items in this sale</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Medicine</th>
+                    <th scope="col">Qty</th>
+                    <th scope="col" class="num">Unit price</th>
+                    <th scope="col" class="num">Line total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="row-title">Paracetamol Syrup 120 ml</span><br>
+                      <span class="badge badge-neutral">OTC</span>
+                    </td>
+                    <td><input type="number" min="1" max="20" value="2" aria-label="Quantity for Paracetamol Syrup" style="max-width:96px"></td>
+                    <td class="num"><span class="money"></span>3.20</td>
+                    <td class="num"><span class="money"></span>6.40</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="row-title">Amoxicillin Capsules 500 mg</span><br>
+                      <span class="badge badge-rx">Rx</span>
+                    </td>
+                    <td><input type="number" min="1" max="20" value="1" aria-label="Quantity for Amoxicillin" style="max-width:96px"></td>
+                    <td class="num"><span class="money"></span>0.85</td>
+                    <td class="num"><span class="money"></span>0.85</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="row-title">Morphine Sulfate Oral 10 mg</span><br>
+                      <span class="badge badge-rx">Rx</span> <span class="badge badge-controlled">Controlled</span>
+                    </td>
+                    <td><input type="number" min="1" max="5" value="1" aria-label="Quantity for Morphine" style="max-width:96px"></td>
+                    <td class="num"><span class="money"></span>2.10</td>
+                    <td class="num"><span class="money"></span>2.10</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="muted" style="margin-top:var(--sp-3)">Expired batches are blocked automatically and cannot be added to a sale.</p>
+
+            <div class="form-grid" style="margin-top:var(--sp-5)">
+              <div class="field">
+                <label for="rx-ref">Prescription reference <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="rx-ref" name="rx-ref" type="text" required pattern="RX-[0-9]{5,8}" placeholder="RX-20481" aria-describedby="rx-help rx-err">
+                <p id="rx-help" class="help">Required for Rx items. Format: RX- followed by 5 to 8 digits.</p>
+                <p id="rx-err" class="error-text">Enter a valid reference, such as RX-20481.</p>
+              </div>
+              <div class="field">
+                <label for="pay">Payment method <span class="required-mark" aria-hidden="true">*</span></label>
+                <select id="pay" name="payment" required>
+                  <option value="">Select payment</option>
+                  <option value="card">Card</option>
+                  <option value="cash">Cash</option>
+                  <option value="mobile">Mobile wallet</option>
+                </select>
+              </div>
+              <div class="field" style="grid-column: 1 / -1">
+                <label for="register-note">Controlled-substance register note</label>
+                <textarea id="register-note" name="register-note" maxlength="200" placeholder="Required when a controlled item is sold, e.g. prescriber initials and count."></textarea>
+              </div>
+            </div>
+
+            <div class="totals" aria-label="Sale totals">
+              <div><span>Subtotal</span><span class="val"><span class="money"></span>9.35</span></div>
+              <div><span>Tax (8%)</span><span class="val"><span class="money"></span>0.75</span></div>
+              <div class="grand"><span>Total</span><span class="val"><span class="money"></span>10.10</span></div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-ghost" type="reset">Clear sale</button>
+              <a class="btn btn-primary" href="#confirm-sale">Complete sale</a>
+            </div>
+          </form>
+
+          <aside class="card no-print" aria-labelledby="rules-title">
+            <h2 id="rules-title">Dispensing checks</h2>
+            <ul class="status-list">
+              <li><span>Rx reference</span><span class="badge badge-warning">Required</span></li>
+              <li><span>Expired stock</span><span class="badge badge-critical">Blocked</span></li>
+              <li><span>Controlled register</span><span class="badge badge-controlled">Note needed</span></li>
+              <li><span>Stock levels</span><span class="badge badge-success">OK</span></li>
+            </ul>
+          </aside>
+        </div>
+
+        <section class="card" style="margin-top:var(--sp-5)" aria-labelledby="receipt-title">
+          <h2 id="receipt-title" class="no-print">Sample receipt</h2>
+          <div class="receipt" id="receipt">
+            <h3>DoseLedger Pharmacy</h3>
+            <p class="center">Riverside Medical Store (demo)<br>Receipt RC-10486 · 2026-05-14 10:40</p>
+            <hr>
+            <div class="row"><span>Paracetamol Syrup x2</span><span><span class="money"></span>6.40</span></div>
+            <div class="row"><span>Amoxicillin 500 mg x1</span><span><span class="money"></span>0.85</span></div>
+            <div class="row"><span>Morphine 10 mg x1</span><span><span class="money"></span>2.10</span></div>
+            <hr>
+            <div class="row"><span>Subtotal</span><span><span class="money"></span>9.35</span></div>
+            <div class="row"><span>Tax 8%</span><span><span class="money"></span>0.75</span></div>
+            <div class="row total"><span>Total</span><span><span class="money"></span>10.10</span></div>
+            <hr>
+            <p class="center">Rx ref: RX-20481 · Paid by card</p>
+            <p class="center">Thank you. Keep this receipt.</p>
+          </div>
+          <div class="btn-row no-print" style="justify-content:center;margin-top:var(--sp-4)">
+            <button class="btn btn-secondary" type="button" onclick="window.print()">Print receipt</button>
+          </div>
+        </section>
+
+        <div class="modal" id="confirm-sale" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+          <div class="modal-dialog">
+            <a class="modal-close" href="#" aria-label="Close confirmation">&times;</a>
+            <h2 id="confirm-title">Confirm sale</h2>
+            <p>You are about to complete sale RC-10486 for <strong><span class="money"></span>10.10</strong>, including one controlled substance.</p>
+            <div class="alert alert-warning" role="note">
+              <div><strong>Check before confirming</strong>Confirm the Rx reference matches the paper or e-prescription, and that the register note is complete.</div>
+            </div>
+            <p class="muted">Demo only: no sale is recorded and no stock is changed.</p>
+            <div class="modal-actions">
+              <a class="btn btn-ghost" href="#">Back to sale</a>
+              <a class="btn btn-primary" href="#">Confirm (demo)</a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="app-footer no-print">
+        <p>DoseLedger demo build. All medicines, customers, prescribers and figures are fictional sample data. Currency symbol is set in css/styles.css (--currency).</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
