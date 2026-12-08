@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home overview | DoseLedger</title>
+  <meta name="description" content="DoseLedger home: a single index of every pharmacy module, with today's key figures and quick links.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true" tabindex="-1">
+
+  <div class="app">
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="brand-mini">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2a900"/><path d="M9 16h14M16 9v14" stroke="#073b3f" stroke-width="3.2" stroke-linecap="round"/></svg>
+        DoseLedger
+      </div>
+      <p class="nav-group-title">Overview</p>
+      <ul class="nav-list">
+        <li><a href="overview.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home overview</a></li>
+        <li><a href="dashboard.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</a></li>
+      </ul>
+      <p class="nav-group-title">Stock &amp; Sales</p>
+      <ul class="nav-list">
+        <li><a href="inventory.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Inventory</a></li>
+        <li><a href="medicine-form.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add medicine</a></li>
+        <li><a href="sales.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg>Point of sale</a></li>
+      </ul>
+      <p class="nav-group-title">Clinical &amp; Supply</p>
+      <ul class="nav-list">
+        <li><a href="prescriptions.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Prescriptions</a></li>
+        <li><a href="suppliers.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>Suppliers &amp; orders</a></li>
+        <li><a href="reports.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>Reports</a></li>
+      </ul>
+      <p class="sidebar-footer">Signed in as Demo Manager. Demo data only.</p>
+    </nav>
+    <label for="menu-toggle" class="scrim" aria-hidden="true"></label>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <label for="menu-toggle" class="menu-btn" tabindex="0" role="button" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </label>
+        <a class="brand" href="overview.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b5d63"/><path d="M9 16h14M16 9v14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
+          DoseLedger
+        </a>
+        <span class="spacer"></span>
+        <div class="user-chip">
+          <span class="avatar" aria-hidden="true">DM</span>
+          <span class="user-name">Demo Manager</span>
+          <span class="sr-only">Signed in user: Demo Manager</span>
+        </div>
+      </header>
+
+      <main id="main" class="main">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol><li><a href="overview.html">Home</a></li><li aria-current="page">Overview</li></ol>
+        </nav>
+
+        <div class="page-head">
+          <div>
+            <h1>Welcome to DoseLedger</h1>
+            <p>Your pharmacy index. Pick a module below to start work, or check today's figures first.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="sales.html">New sale</a>
+            <a class="btn btn-secondary" href="medicine-form.html">Add medicine</a>
+          </div>
+        </div>
+
+        <section class="kpi-grid" aria-label="Today's figures (demo)">
+          <article class="card kpi is-success">
+            <p class="kpi-label">Today's sales</p>
+            <p class="kpi-value"><span class="money"></span><span class="num">1,486.50</span></p>
+            <p class="kpi-delta">Demo figure</p>
+          </article>
+          <article class="card kpi">
+            <p class="kpi-label">Prescriptions in queue</p>
+            <p class="kpi-value num">6</p>
+            <p class="kpi-delta">Awaiting verification</p>
+          </article>
+          <article class="card kpi is-warning">
+            <p class="kpi-label">Low-stock items</p>
+            <p class="kpi-value num">7</p>
+            <p class="kpi-delta">Below reorder level</p>
+          </article>
+          <article class="card kpi is-critical">
+            <p class="kpi-label">Expiring within 90 days</p>
+            <p class="kpi-value num">5</p>
+            <p class="kpi-delta">Review in inventory</p>
+          </article>
+        </section>
+
+        <section aria-labelledby="modules-title">
+          <h2 id="modules-title">All modules</h2>
+          <div class="supplier-grid">
+            <article class="card supplier-card">
+              <h3><a href="dashboard.html">Dashboard</a></h3>
+              <p class="muted">KPIs, low-stock alerts, expiry timeline and recent sales in one screen.</p>
+            </article>
+            <article class="card supplier-card">
+              <h3><a href="inventory.html">Inventory</a></h3>
+              <p class="muted">Stock by batch with category tabs, reorder levels and expiry status badges.</p>
+            </article>
+            <article class="card supplier-card">
+              <h3><a href="medicine-form.html">Add medicine</a></h3>
+              <p class="muted">Record a new batch with batch number, expiry date, pricing and Rx or OTC rules.</p>
+            </article>
+            <article class="card supplier-card">
+              <h3><a href="sales.html">Point of sale</a></h3>
+              <p class="muted">Enter sale lines, attach a prescription reference and print a receipt.</p>
+            </article>
+            <article class="card supplier-card">
+              <h3><a href="prescriptions.html">Prescriptions</a></h3>
+              <p class="muted">Follow each prescription from received to verified, dispensed and collected.</p>
+            </article>
+            <article class="card supplier-card">
+              <h3><a href="suppliers.html">Suppliers and orders</a></h3>
+              <p class="muted">Supplier contacts and purchase orders from draft through to received.</p>
+            </article>
+            <article class="card supplier-card">
+              <h3><a href="reports.html">Reports</a></h3>
+              <p class="muted">Weekly sales charts, category performance and a print-ready summary.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:var(--sp-5)" aria-labelledby="needs-title">
+          <div class="card-header">
+            <h2 id="needs-title">Needs attention today</h2>
+            <span class="badge badge-neutral">Demo data</span>
+          </div>
+          <ul class="status-list">
+            <li><span><span class="row-title">Insulin Glargine Pen 3 ml</span><br><span class="row-sub">Qty 4 of reorder 10</span></span><span class="badge badge-critical">Critical</span></li>
+            <li><span><span class="row-title">Cetirizine Tablets 10 mg</span><br><span class="row-sub">Expired 2025-01-15, quarantined</span></span><span class="badge badge-critical">Expired</span></li>
+            <li><span><span class="row-title">Ibuprofen Gel 50 g</span><br><span class="row-sub">Expires 2025-03-02</span></span><span class="badge badge-warning">Expiring soon</span></li>
+            <li><span><span class="row-title">PO-2044 (Northbridge Pharma)</span><br><span class="row-sub">Draft, not yet sent</span></span><span class="badge badge-neutral">Draft</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>DoseLedger demo build. All medicines, patients, suppliers and figures are fictional sample data. Currency symbol is set in css/styles.css (--currency).</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
